@@ -32,7 +32,7 @@ export function SectionHeader({
       )}
     >
       <div>
-        <h2 className="text-xl md:text-2xl font-bold text-foreground">
+        <h2 className="section-heading text-2xl md:text-3xl text-foreground">
           {title}
         </h2>
         {subtitle && (

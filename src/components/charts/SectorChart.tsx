@@ -49,7 +49,7 @@ export function SectorChart({ stocks, isLoading = false, height = 350, locale = 
       datasets: [{
         data,
         backgroundColor: colors,
-        borderColor: isDark ? 'rgba(15, 23, 42, 0.8)' : 'rgba(255, 255, 255, 0.8)',
+        borderColor: isDark ? 'rgba(32, 38, 35, 1)' : 'rgba(255, 255, 255, 0.8)',
         borderWidth: 2,
         hoverOffset: 8,
       }],
@@ -70,7 +70,7 @@ export function SectorChart({ stocks, isLoading = false, height = 350, locale = 
         },
         datalabels: {
           display: true,
-          color: isDark ? '#e2e8f0' : '#1e293b',
+          color: isDark ? '#d0d2ca' : '#454b46',
           font: { size: 11, weight: 'bold' },
           formatter: (value: number, ctx: { dataset?: { data?: number[] } }) => {
             if (!ctx.dataset?.data || !Array.isArray(ctx.dataset.data) || ctx.dataset.data.length === 0) return '';

@@ -33,10 +33,10 @@ export function VolumeChart({ stocks, isLoading = false, height = 350 }: VolumeC
         label: 'Volume',
         data: sorted.map((s) => s.volume),
         backgroundColor: sorted.map((_, i) => {
-          const opacity = 1 - (i * 0.08);
-          return `rgba(0, 212, 255, ${opacity})`;
+          const opacity = 0.95 - (i * 0.035);
+          return `rgba(193, 134, 96, ${opacity})`;
         }),
-        borderRadius: 6,
+        borderRadius: 3,
         borderSkipped: false as const,
       }],
     };

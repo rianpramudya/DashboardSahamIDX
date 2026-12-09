@@ -34,8 +34,8 @@ export function TopMoversChart({ stocks, isLoading = false, height = 350 }: TopM
       datasets: [{
         label: 'Change %',
         data: [...gainers.map((s) => s.changePercent), ...losers.map((s) => -Math.abs(s.changePercent))],
-        backgroundColor: [...gainers.map(() => '#00c853'), ...losers.map(() => '#ff1744')],
-        borderRadius: 6,
+        backgroundColor: [...gainers.map(() => '#41836c'), ...losers.map(() => '#c86a62')],
+        borderRadius: 3,
         borderSkipped: false as const,
       }],
     };

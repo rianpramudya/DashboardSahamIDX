@@ -19,7 +19,7 @@ export default function DashboardError({ error, reset }: ErrorPageProps) {
     <div className="min-h-[60vh] flex items-center justify-center px-4">
       <div className="glass-card rounded-2xl border border-red-500/20 bg-red-500/5 p-8 text-center max-w-md w-full">
         <div className="flex justify-center mb-4">
-          <AlertTriangle className="h-16 w-16 text-red-400" />
+          <AlertTriangle className="h-16 w-16 text-negative" />
         </div>
         <h2 className="text-2xl font-bold text-foreground mb-2">
           Something went wrong

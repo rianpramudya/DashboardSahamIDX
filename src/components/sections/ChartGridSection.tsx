@@ -29,7 +29,7 @@ export function ChartGridSection({ locale = 'id' }: ChartGridSectionProps) {
   return (
     <section className="px-4 md:px-6 lg:px-8">
       <SectionHeader title={translate(locale, 'chartGrid')} />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+      <div className="analysis-grid grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
         {charts.map((chart, index) => (
           <motion.div
             key={chart.title}
@@ -40,7 +40,7 @@ export function ChartGridSection({ locale = 'id' }: ChartGridSectionProps) {
           >
             <GlassCard className="p-4 md:p-6">
               <div className="flex items-center gap-2 mb-4">
-                <chart.icon className="w-5 h-5 text-cyan-400" />
+                <chart.icon className="w-5 h-5 text-primary" />
                 <div>
                   <h3 className="text-base font-semibold">{chart.title}</h3>
                   <p className="text-xs text-muted-foreground">{chart.subtitle}</p>

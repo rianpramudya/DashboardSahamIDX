@@ -23,17 +23,17 @@ export const CHART_LINE_TENSION = 0.4;
 export const CHART_BAR_BORDER_RADIUS = 6;
 
 export const CHART_COLORS = {
-  primary: '#00d4ff',
-  primaryLight: 'rgba(0, 212, 255, 0.1)',
-  primaryTransparent: 'rgba(0, 212, 255, 0.2)',
-  positive: '#00c853',
-  positiveLight: 'rgba(0, 200, 83, 0.1)',
-  positiveTransparent: 'rgba(0, 200, 83, 0.2)',
-  negative: '#ff1744',
-  negativeLight: 'rgba(255, 23, 68, 0.1)',
-  negativeTransparent: 'rgba(255, 23, 68, 0.2)',
-  warning: '#ffd600',
-  info: '#7c4dff',
+  primary: '#c18660',
+  primaryLight: 'rgba(193, 134, 96, 0.1)',
+  primaryTransparent: 'rgba(193, 134, 96, 0.2)',
+  positive: '#41836c',
+  positiveLight: 'rgba(65, 131, 108, 0.1)',
+  positiveTransparent: 'rgba(65, 131, 108, 0.2)',
+  negative: '#c86a62',
+  negativeLight: 'rgba(200, 106, 98, 0.1)',
+  negativeTransparent: 'rgba(200, 106, 98, 0.2)',
+  warning: '#b7a36d',
+  info: '#728e84',
   gridDark: 'rgba(255, 255, 255, 0.05)',
   gridLight: 'rgba(0, 0, 0, 0.05)',
   textDark: '#e2e8f0',
@@ -41,14 +41,14 @@ export const CHART_COLORS = {
 };
 
 export const SECTOR_COLORS = [
-  '#00d4ff', // cyan
-  '#7c4dff', // purple
-  '#ff6e40', // orange
-  '#00e676', // green
-  '#ffd600', // yellow
-  '#ff4081', // pink
-  '#69f0ae', // mint
-  '#448aff', // blue
+  '#c18660',
+  '#728e84',
+  '#a97f66',
+  '#6d9d8a',
+  '#b7a36d',
+  '#a88288',
+  '#8fa19b',
+  '#8493a3',
 ];
 
 export const STOCK_TICKERS = [

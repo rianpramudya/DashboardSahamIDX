@@ -19,13 +19,13 @@ export default function AboutPage({ params }: AboutPageProps) {
   const locale = params.locale;
 
   return (
-    <div className="px-4 md:px-6 lg:px-8 py-6 space-y-8 max-w-5xl mx-auto">
-      <div className="text-center space-y-4">
-        <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">IDX Dashboard</h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Comprehensive Indonesian Stock Market visualization with real-time data, beautiful charts, and powerful analytics.</p>
+    <div className="px-4 md:px-6 lg:px-8 py-8 md:py-12 space-y-8 max-w-5xl mx-auto">
+      <div className="text-left space-y-4 pb-6">
+        <h1 className="font-editorial text-4xl md:text-6xl tracking-tight">IDX Dashboard</h1>
+        <p className="text-lg text-muted-foreground max-w-2xl">Comprehensive Indonesian Stock Market visualization with real-time data, beautiful charts, and powerful analytics.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="about-features grid grid-cols-1 md:grid-cols-2 gap-x-12">
         {[
           { icon: Database, title: 'Real-time Data', desc: 'Live stock data from Yahoo Finance API' },
           { icon: Globe, title: 'Bilingual', desc: 'English & Bahasa Indonesia support' },
@@ -34,9 +34,9 @@ export default function AboutPage({ params }: AboutPageProps) {
           { icon: Download, title: 'Export Data', desc: 'Download CSV or JSON format' },
           { icon: Github, title: 'Modern Stack', desc: 'Chart.js, Framer Motion, shadcn/ui' },
         ].map((feature, i) => (
-          <Card key={i} className="glass-card hover:scale-[1.02] transition-transform duration-300">
+          <Card key={i} className="glass-card">
             <CardContent className="p-6 text-center space-y-3">
-              <feature.icon className="h-10 w-10 mx-auto text-cyan-400" />
+              <feature.icon className="h-10 w-10 mx-auto text-primary" />
               <h3 className="font-semibold text-lg">{feature.title}</h3>
               <p className="text-sm text-muted-foreground">{feature.desc}</p>
             </CardContent>
@@ -46,12 +46,12 @@ export default function AboutPage({ params }: AboutPageProps) {
 
       <Card className="glass-card">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Code2 className="h-5 w-5 text-cyan-400" />Technology Stack</CardTitle>
+          <CardTitle className="flex items-center gap-2"><Code2 className="h-5 w-5 text-primary" />Technology Stack</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex flex-wrap gap-2">
             {['Next.js 14', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Chart.js', 'Framer Motion'].map((tech) => (
-              <span key={tech} className="px-3 py-1 rounded-full text-sm bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">{tech}</span>
+              <span key={tech} className="px-3 py-1 rounded-full text-sm bg-primary/10 text-primary border border-primary/20">{tech}</span>
             ))}
           </div>
         </CardContent>
@@ -59,7 +59,7 @@ export default function AboutPage({ params }: AboutPageProps) {
 
       <Card className="glass-card">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Database className="h-5 w-5 text-cyan-400" />{translate(locale, 'dataSource')}</CardTitle>
+          <CardTitle className="flex items-center gap-2"><Database className="h-5 w-5 text-primary" />{translate(locale, 'dataSource')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -70,7 +70,7 @@ export default function AboutPage({ params }: AboutPageProps) {
               { label: locale === 'id' ? 'Segar' : 'Refresh', value: '60s' },
             ].map((item) => (
               <div key={item.label} className="text-center p-4 rounded-lg bg-muted/50">
-                <div className="text-2xl font-bold text-cyan-400">{item.value}</div>
+                <div className="text-2xl font-bold text-primary">{item.value}</div>
                 <div className="text-sm text-muted-foreground">{item.label}</div>
               </div>
             ))}
@@ -82,8 +82,8 @@ export default function AboutPage({ params }: AboutPageProps) {
       <FAQSection />
 
       <Card className="glass-card">
-        <CardContent className="p-6 text-center space-y-4">
-          <Mail className="h-10 w-10 mx-auto text-cyan-400" />
+        <CardContent className="p-6 text-left space-y-4 pb-6">
+          <Mail className="h-10 w-10 mx-auto text-primary" />
           <h3 className="text-xl font-semibold">Questions or Feedback?</h3>
           <p className="text-muted-foreground">This is an open-source project. Feel free to contribute or report issues.</p>
           <Button variant="outline" className="gap-2" asChild>

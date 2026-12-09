@@ -37,7 +37,7 @@ ChartJS.register(
 );
 
 // Configure default Chart.js options
-ChartJS.defaults.font.family = 'Inter, system-ui, sans-serif';
+ChartJS.defaults.font.family = 'Avenir Next, Segoe UI, sans-serif';
 ChartJS.defaults.responsive = true;
 ChartJS.defaults.maintainAspectRatio = false;
 
@@ -51,13 +51,14 @@ export function ChartProvider({ children }: ChartProviderProps) {
 
 // Helper to get theme-aware chart options
 export function getThemeChartOptions(isDark: boolean): Partial<ChartOptions> {
-  const textColor = isDark ? '#e2e8f0' : '#1e293b';
+  const textColor = isDark ? '#d0d2ca' : '#454b46';
   const gridColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)';
-  const tooltipBg = isDark ? 'rgba(15, 23, 42, 0.95)' : 'rgba(255, 255, 255, 0.95)';
-  const tooltipText = isDark ? '#e2e8f0' : '#1e293b';
-  const tooltipBorder = isDark ? 'rgba(0, 212, 255, 0.2)' : 'rgba(0, 0, 0, 0.1)';
+  const tooltipBg = isDark ? '#252b28' : 'rgba(255, 255, 255, 0.95)';
+  const tooltipText = isDark ? '#d0d2ca' : '#454b46';
+  const tooltipBorder = isDark ? 'rgba(193, 134, 96, 0.4)' : 'rgba(0, 0, 0, 0.1)';
 
   return {
+    animation: { duration: typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450 },
     plugins: {
       legend: {
         labels: {
@@ -73,7 +74,7 @@ export function getThemeChartOptions(isDark: boolean): Partial<ChartOptions> {
         bodyColor: tooltipText,
         borderColor: tooltipBorder,
         borderWidth: 1,
-        cornerRadius: 8,
+        cornerRadius: 4,
         padding: 12,
         titleFont: { size: 12, weight: 'bold' },
         bodyFont: { size: 11 },

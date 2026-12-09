@@ -1,17 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { MobileNav } from '@/components/layout/MobileNav';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import '@/styles/globals.css';
-import '@/styles/animations.css';
-import '@/styles/glassmorphism.css';
-import '@/styles/scrollbar.css';
 import '@/styles/chart-theme.css';
-
-const inter = Inter({ subsets: ['latin'], display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'IDX Dashboard - Indonesian Stock Market',
@@ -22,7 +16,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0a0e27',
+  themeColor: '#181c1b',
 };
 
 export function generateStaticParams() {
@@ -39,19 +33,15 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   if (!['en', 'id'].includes(locale)) notFound();
 
   return (
-    <html lang={locale} className="dark" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider>
-          <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300">
-            <Navbar locale={locale} />
-            <main className="flex-1 pt-16 md:pt-20 pb-20 md:pb-8">
-              {children}
-            </main>
-            <Footer locale={locale} />
-            <MobileNav locale={locale} />
-          </div>
-        </ThemeProvider>
-      </body>
-    </html>
+    <ThemeProvider>
+      <div lang={locale} className="min-h-[100dvh] flex flex-col bg-background text-foreground transition-colors duration-200">
+        <Navbar locale={locale} />
+        <main className="page-shell flex-1 pt-16 md:pt-20 pb-24 md:pb-12">
+          {children}
+        </main>
+        <Footer locale={locale} />
+        <MobileNav locale={locale} />
+      </div>
+    </ThemeProvider>
   );
 }

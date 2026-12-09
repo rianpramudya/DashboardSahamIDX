@@ -11,9 +11,9 @@ export default function DashboardLoading() {
       </div>
 
       {/* KPI cards skeleton */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 kpi-strip">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="rounded-xl border bg-card p-4 space-y-3">
+          <div key={i} className="rounded-md border bg-card p-4 space-y-3">
             <Skeleton className="h-4 w-20" />
             <Skeleton className="h-8 w-24" />
             <Skeleton className="h-4 w-16" />
@@ -24,7 +24,7 @@ export default function DashboardLoading() {
       {/* Charts skeleton */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="rounded-xl border bg-card p-4 space-y-4">
+          <div key={i} className="rounded-md border bg-card p-4 space-y-4">
             <Skeleton className="h-6 w-32" />
             <Skeleton className="h-[250px] md:h-[300px] lg:h-[350px] w-full" />
           </div>
@@ -32,7 +32,7 @@ export default function DashboardLoading() {
       </div>
 
       {/* Table skeleton */}
-      <div className="rounded-xl border bg-card p-4 space-y-4">
+      <div className="rounded-md border bg-card p-4 space-y-4">
         <Skeleton className="h-6 w-40" />
         <div className="space-y-2">
           {Array.from({ length: 8 }).map((_, i) => (

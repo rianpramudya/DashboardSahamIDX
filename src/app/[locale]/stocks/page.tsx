@@ -12,7 +12,7 @@ interface StocksPageProps {
 
 export default function StocksPage({ params }: StocksPageProps) {
   return (
-    <div className="px-4 md:px-6 lg:px-8 py-6 space-y-8">
+    <div className="py-8 md:py-12 space-y-8">
       <StockTableSection locale={params.locale} showAll showSearch showFilter />
     </div>
   );

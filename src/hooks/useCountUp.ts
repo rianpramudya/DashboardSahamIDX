@@ -57,10 +57,16 @@ export function useCountUp(
   );
 
   const start = useCallback(() => {
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCount(Number(end.toFixed(decimals)));
+      setIsComplete(true);
+      return;
+    }
     startTimeRef.current = null;
     setIsComplete(false);
     rafRef.current = requestAnimationFrame(animate);
-  }, [animate]);
+  }, [animate, end, decimals]);
 
   const reset = useCallback(() => {
     if (rafRef.current) {

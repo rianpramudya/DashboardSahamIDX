@@ -16,8 +16,8 @@ interface FAQItemProps {
 function FAQItem({ question, answer, isOpen, onToggle, index }: FAQItemProps) {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.1 }} className="border-b border-border/50 last:border-0">
-      <button onClick={onToggle} className="flex items-center justify-between w-full py-4 text-left group">
-        <span className="font-medium text-sm md:text-base pr-4 group-hover:text-cyan-400 transition-colors">{question}</span>
+      <button aria-expanded={isOpen} onClick={onToggle} className="flex items-center justify-between w-full py-4 text-left group">
+        <span className="font-medium text-sm md:text-base pr-4 group-hover:text-primary transition-colors">{question}</span>
         <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.2 }} className="flex-shrink-0">
           <ChevronDown className="w-5 h-5 text-muted-foreground" />
         </motion.div>
@@ -47,7 +47,7 @@ export function FAQSection() {
   return (
     <GlassCard className="p-6 md:p-8">
       <div className="flex items-center gap-3 mb-6">
-        <HelpCircle className="w-6 h-6 text-cyan-400" />
+        <HelpCircle className="w-6 h-6 text-primary" />
         <h2 className="text-xl font-bold">FAQ</h2>
       </div>
       <div>

@@ -61,7 +61,7 @@ export function MarketOverviewSection({ locale = 'id' }: MarketOverviewSectionPr
         whileInView="visible"
         viewport={{ once: true }}
         variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.1 } } }}
-        className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4 mb-8"
+        className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 kpi-strip mb-8"
       >
         <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}>
           <KPICard title={translate(locale, 'marketCap')} value={kpiData?.totalMarketCap || 0} format="currency" isLoading={isLoading} delay={0} />
@@ -86,7 +86,7 @@ export function MarketOverviewSection({ locale = 'id' }: MarketOverviewSectionPr
       <GlassCard className="p-4 md:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-3">
-            <Activity className="w-5 h-5 text-cyan-400" />
+            <Activity className="w-5 h-5 text-primary" />
             <div>
               <h3 className="text-lg font-semibold">{translate(locale, 'ihsgChart')}</h3>
               <p className="text-xs text-muted-foreground">Indonesia Composite Index</p>

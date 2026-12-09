@@ -60,7 +60,7 @@ export function StockTableSection({ locale = 'id', showAll = false, showSearch =
 
   const SortIcon = ({ field }: { field: SortField }) => {
     if (sortField !== field) return <ArrowUpDown className="w-3 h-3" />;
-    return sortDirection === 'asc' ? <ArrowUp className="w-3 h-3 text-cyan-400" /> : <ArrowDown className="w-3 h-3 text-cyan-400" />;
+    return sortDirection === 'asc' ? <ArrowUp className="w-3 h-3 text-primary" /> : <ArrowDown className="w-3 h-3 text-primary" />;
   };
 
   return (
@@ -68,7 +68,7 @@ export function StockTableSection({ locale = 'id', showAll = false, showSearch =
       <SectionHeader
         title={translate(locale, 'stockTable')}
         action={
-          <Button variant="outline" size="sm" className="gap-2" onClick={() => exportStockData(stocks)}>
+          <Button aria-label={translate(locale, 'export')} variant="outline" size="sm" className="gap-2" onClick={() => exportStockData(stocks)}>
             <Download className="w-4 h-4" />
             <span className="hidden sm:inline">{translate(locale, 'export')}</span>
           </Button>
@@ -80,12 +80,12 @@ export function StockTableSection({ locale = 'id', showAll = false, showSearch =
           {showSearch && (
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input placeholder={translate(locale, 'search')} value={search} onChange={(e) => setSearch(e.target.value)} className="pl-10 bg-background/50" />
+              <Input aria-label={translate(locale, 'search')} placeholder={translate(locale, 'search')} value={search} onChange={(e) => setSearch(e.target.value)} className="pl-10 bg-background/50" />
             </div>
           )}
           {showFilter && (
             <Select value={sectorFilter} onValueChange={setSectorFilter}>
-              <SelectTrigger className="w-full sm:w-[180px] bg-background/50">
+              <SelectTrigger aria-label={translate(locale, 'filter')} className="w-full sm:w-[180px] bg-background/50">
                 <Filter className="w-4 h-4 mr-2" />
                 <SelectValue placeholder={translate(locale, 'filter')} />
               </SelectTrigger>
@@ -102,7 +102,7 @@ export function StockTableSection({ locale = 'id', showAll = false, showSearch =
 
       <GlassCard className="overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stock-table w-full text-sm">
             <thead>
               <tr className="border-b border-border/50">
                 {[
@@ -114,8 +114,8 @@ export function StockTableSection({ locale = 'id', showAll = false, showSearch =
                   { key: 'marketCap' as SortField, label: translate(locale, 'marketCap'), align: 'right' },
                   { key: 'sector' as SortField, label: translate(locale, 'sector'), align: 'left' },
                 ].map((col) => (
-                  <th key={col.key} className={`px-4 py-3 text-xs font-medium text-muted-foreground cursor-pointer hover:text-foreground transition-colors ${col.align === 'right' ? 'text-right' : 'text-left'}`} onClick={() => handleSort(col.key)}>
-                    <span className="inline-flex items-center gap-1">{col.label}<SortIcon field={col.key} /></span>
+                  <th aria-sort={sortField === col.key ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'} key={col.key} className={`px-4 py-3 text-xs font-medium text-muted-foreground cursor-pointer hover:text-foreground transition-colors ${col.align === 'right' ? 'text-right' : 'text-left'}`}>
+                    <button className="inline-flex items-center gap-1 min-h-11" onClick={() => handleSort(col.key)}>{col.label}<SortIcon field={col.key} /></button>
                   </th>
                 ))}
               </tr>
@@ -134,7 +134,7 @@ export function StockTableSection({ locale = 'id', showAll = false, showSearch =
                     <td className="px-4 py-3"><div className="truncate max-w-[120px] md:max-w-[200px]">{stock.name}</div></td>
                     <td className="px-4 py-3 text-right font-medium">{formatRupiah(stock.price)}</td>
                     <td className="px-4 py-3 text-right">
-                      <span className={`inline-flex items-center gap-1 ${stock.changePercent >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                      <span className={`inline-flex items-center gap-1 ${stock.changePercent >= 0 ? 'text-positive' : 'text-negative'}`}>
                         {stock.changePercent >= 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
                         {formatPercent(stock.changePercent)}
                       </span>
@@ -142,7 +142,7 @@ export function StockTableSection({ locale = 'id', showAll = false, showSearch =
                     <td className="px-4 py-3 text-right text-muted-foreground">{formatVolume(stock.volume)}</td>
                     <td className="px-4 py-3 text-right text-muted-foreground">{formatMarketCap(stock.marketCap)}</td>
                     <td className="px-4 py-3">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-muted">{getSectorName(locale, stock.sector)}</span>
+                      <span className="inline-flex items-center px-2 py-1 rounded-sm text-xs text-muted-foreground bg-muted/60">{getSectorName(locale, stock.sector)}</span>
                     </td>
                   </motion.tr>
                 ))

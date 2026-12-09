@@ -2,6 +2,7 @@
 
 import { useEffect, useState, createContext, useContext, useCallback } from 'react';
 import type { ReactNode } from 'react';
+import { MotionConfig } from 'framer-motion';
 
 type Theme = 'dark' | 'light';
 
@@ -22,9 +23,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem('idx-theme') as Theme | null;
-    const initialTheme = saved || 'dark';
+    const initialTheme = saved === 'light' ? 'light' : 'dark';
     setTheme(initialTheme);
-    document.documentElement.classList.add(initialTheme);
+    document.documentElement.classList.toggle('dark', initialTheme === 'dark');
+    document.documentElement.classList.toggle('light', initialTheme === 'light');
     setMounted(true);
   }, []);
 
@@ -42,7 +44,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ThemeContext.Provider>
   );
 }

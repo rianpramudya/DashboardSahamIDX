@@ -110,12 +110,12 @@ function StatCard({
   sentiment?: "positive" | "negative" | "neutral";
 }) {
   const cls =
-    sentiment === "positive" ? "text-emerald-400"
-    : sentiment === "negative" ? "text-red-400"
+    sentiment === "positive" ? "text-positive"
+    : sentiment === "negative" ? "text-negative"
     : "text-foreground";
   return (
     <div className="flex flex-col gap-0.5 min-w-0">
-      <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground truncate">
+      <span className="text-xs font-medium text-muted-foreground truncate">
         {label}
       </span>
       <span className={`text-sm font-bold tabular-nums leading-tight ${cls}`}>{value}</span>
@@ -176,9 +176,9 @@ export function IHSGChart({
     const baseline = prices[0]; // open of the period
 
     const pos       = stats?.isPositive ?? true;
-    const color     = pos ? "#34d399" : "#f87171";
-    const fillStart = pos ? "rgba(52,211,153,0.18)" : "rgba(248,113,113,0.18)";
-    const fillEnd   = pos ? "rgba(52,211,153,0)"    : "rgba(248,113,113,0)";
+    const color = pos ? (isDark ? "#7dbd9d" : "#227655") : (isDark ? "#e58a81" : "#ad423a");
+    const fillStart = pos ? "rgba(65,131,108,0.10)" : "rgba(200,106,98,0.10)";
+    const fillEnd   = pos ? "rgba(65,131,108,0)"    : "rgba(200,106,98,0)";
     const baseClr   = isDark ? "rgba(255,255,255,0.22)" : "rgba(0,0,0,0.22)";
 
     return {
@@ -219,7 +219,7 @@ export function IHSGChart({
           pointHitRadius: 12,
           pointHoverRadius: 5,
           pointHoverBackgroundColor: color,
-          pointHoverBorderColor: isDark ? "#1a1a2e" : "#ffffff",
+          pointHoverBorderColor: isDark ? "#202623" : "#ffffff",
           pointHoverBorderWidth: 2,
         },
       ],
@@ -287,10 +287,10 @@ export function IHSGChart({
         </div>
 
         <div className="mt-1 flex items-baseline gap-3 flex-wrap">
-          <span className="text-4xl font-extrabold tabular-nums tracking-tight leading-none">
+          <span className="text-4xl md:text-5xl font-semibold tabular-nums tracking-tight leading-none">
             {fmtIDR(stats?.current ?? 0)}
           </span>
-          <span className={`flex items-center gap-1 text-sm font-semibold tabular-nums ${pos ? "text-emerald-400" : "text-red-400"}`}>
+          <span className={`flex items-center gap-1 text-sm font-semibold tabular-nums ${pos ? "text-positive" : "text-negative"}`}>
             <span>{pos ? "↗\uFE0E" : "↘\uFE0E"}</span>
             <span>
               {Math.abs(stats?.change ?? 0).toFixed(2)}
@@ -318,7 +318,7 @@ export function IHSGChart({
                 className={[
                   "px-2.5 py-1 text-xs font-semibold rounded transition-colors",
                   active
-                    ? "text-emerald-400 border-b-2 border-emerald-400 rounded-none"
+                    ? "text-positive border-b-2 border-emerald-400 rounded-none"
                     : "text-muted-foreground hover:text-foreground",
                 ].join(" ")}
               >

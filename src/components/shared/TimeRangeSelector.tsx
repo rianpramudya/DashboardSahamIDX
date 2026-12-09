@@ -12,20 +12,20 @@ interface TimeRangeSelectorProps {
 
 export function TimeRangeSelector({ value, onChange, className }: TimeRangeSelectorProps) {
   return (
-    <div className={cn('flex items-center gap-1 p-1 rounded-lg bg-muted/50', className)}>
+    <div className={cn('flex flex-wrap items-center gap-1 p-1 rounded-md bg-muted/60', className)}>
       {TIME_RANGES.map((range) => (
         <button
+          aria-pressed={value === range.value}
           key={range.value}
           onClick={() => onChange(range.value)}
           className={cn(
-            'relative px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-200',
-            value === range.value ? 'text-cyan-400' : 'text-muted-foreground hover:text-foreground'
+            'relative min-w-10 min-h-11 px-2.5 py-2 rounded-sm text-xs font-medium transition-colors duration-150',
+            value === range.value ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
           )}
         >
           {value === range.value && (
             <motion.div
-              layoutId="timeRangeIndicator"
-              className="absolute inset-0 bg-cyan-500/10 rounded-md border border-cyan-500/20"
+              className="absolute inset-0 bg-primary/10 rounded-md border border-primary/20"
               transition={{ type: 'spring', duration: 0.4 }}
             />
           )}

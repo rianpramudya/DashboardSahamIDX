@@ -35,7 +35,7 @@ export function KPICard({
 }: KPICardProps) {
   const [displayValue, setDisplayValue] = useState(0);
   const { count, start } = useCountUp(value, {
-    duration: 2000,
+    duration: 650,
     delay,
     decimals,
     startOnMount: false,
@@ -67,15 +67,15 @@ export function KPICard({
   const getTrendIcon = () => {
     if (change === undefined && changePercent === undefined) return null;
     const val = change ?? changePercent ?? 0;
-    if (val > 0) return <TrendingUp className="w-3 h-3 text-emerald-400" />;
-    if (val < 0) return <TrendingDown className="w-3 h-3 text-red-400" />;
+    if (val > 0) return <TrendingUp className="w-3 h-3 text-positive" />;
+    if (val < 0) return <TrendingDown className="w-3 h-3 text-negative" />;
     return <Minus className="w-3 h-3 text-muted-foreground" />;
   };
 
   const getTrendColor = () => {
     const val = change ?? changePercent ?? 0;
-    if (val > 0) return 'text-emerald-400';
-    if (val < 0) return 'text-red-400';
+    if (val > 0) return 'text-positive';
+    if (val < 0) return 'text-negative';
     return 'text-muted-foreground';
   };
 
@@ -96,12 +96,9 @@ export function KPICard({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: delay / 1000 }}
-      whileHover={{ scale: 1.02, y: -2 }}
       className="will-change-transform"
     >
-      <Card className="glass-card p-4 md:p-5 relative overflow-hidden group hover:shadow-lg hover:shadow-cyan-500/5 transition-all duration-300">
-        {/* Glow effect */}
-        <div className="absolute -top-10 -right-10 w-20 h-20 bg-cyan-500/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <Card className="glass-card p-4 md:p-5 relative overflow-hidden">
 
         <div className="space-y-2 relative">
           <p className="text-xs md:text-sm text-muted-foreground font-medium truncate">

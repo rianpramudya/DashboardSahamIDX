@@ -67,8 +67,8 @@ export function ScatterChart({ stocks, isLoading = false, height = 350 }: Scatte
       },
       scales: {
         ...base.scales,
-        x: { ...base.scales?.x, title: { display: true, text: 'Volume (Millions)', color: isDark ? '#e2e8f0' : '#1e293b', font: { size: 11 } } },
-        y: { ...base.scales?.y, title: { display: true, text: 'Change %', color: isDark ? '#e2e8f0' : '#1e293b', font: { size: 11 } } },
+        x: { ...base.scales?.x, title: { display: true, text: 'Volume (Millions)', color: isDark ? '#d0d2ca' : '#454b46', font: { size: 11 } } },
+        y: { ...base.scales?.y, title: { display: true, text: 'Change %', color: isDark ? '#d0d2ca' : '#454b46', font: { size: 11 } } },
       },
     } as ChartOptions<'scatter'>;
   }, [isDark]);
